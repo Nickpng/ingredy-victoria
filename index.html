@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para: Ingredy "toya" Victoria</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+
+        body { background: #050010; overflow-x: hidden; color: white; min-height: 100vh; }
+
+        /* FUNDO DE GALÁXIA */
+        .fundo-galaxia {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #1a0033 0%, #050010 100%);
+            z-index: -2;
+        }
+
+        .estrelas {
+            position: absolute; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.5; animation: mover 100s linear infinite;
+        }
+
+        @keyframes mover { from { transform: scale(1); } to { transform: scale(1.3); } }
+
+        /* TELA INICIAL */
+        #pagina-inicial {
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; position: relative; z-index: 10;
+        }
+
+        .botao-play {
+            padding: 18px 40px; font-size: 1.3rem; background: #ff4d6d;
+            color: white; border: none; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 0 20px rgba(255, 77, 109, 0.4); font-weight: bold;
+            transition: 0.3s;
+        }
+
+        /* PÁGINA DA SURPRESA */
+        #pagina-surpresa {
+            display: none; flex-direction: column; align-items: center;
+            padding: 50px 20px; min-height: 100vh;
+        }
+
+        .texto-topo { text-align: center; margin-bottom: 40px; z-index: 5; }
+        
+        .texto-topo h1 { 
+            font-size: 2.8rem; 
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #fff, #ff4d6d, #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .caixa-texto {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 25px; border-radius: 15px; border-left: 4px solid #ff4d6d;
+            margin-bottom: 40px; backdrop-filter: blur(10px);
+            max-width: 650px; text-align: left;
+            line-height: 1.6;
+        }
+
+        .caixa-texto p {
+            margin-bottom: 15px;
+        }
+
+        /* MURAL DE FOTOS */
+        .mural-fotos {
+            position: relative; width: 90%; max-width: 1000px;
+            height: 800px; margin-top: 20px;
+        }
+
+        .foto-polaroid {
+            position: absolute; background: white; padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: 0.3s;
+            cursor: pointer; width: 220px; text-align: center;
+        }
+
+        .foto-polaroid img { width: 100%; height: 200px; object-fit: cover; }
+
+        .legenda {
+            color: #333;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            padding-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .foto-polaroid:hover { transform: scale(1.1) rotate(0deg) !important; z-index: 100 !important; }
+
+        /* POSIÇÕES */
+        .f1 { top: 0%; left: 5%; transform: rotate(-10deg); }
+        .f2 { top: 5%; left: 40%; transform: rotate(5deg); }
+        .f3 { top: -5%; left: 70%; transform: rotate(15deg); }
+        .f4 { top: 35%; left: 0%; transform: rotate(-15deg); }
+        .f5 { top: 32%; left: 35%; transform: rotate(-5deg); }
+        .f6 { top: 40%; left: 75%; transform: rotate(10deg); }
+        .f7 { top: 70%; left: 15%; transform: rotate(8deg); }
+        .f8 { top: 65%; left: 55%; transform: rotate(-12deg); }
+        .f9 { top: 75%; left: 75%; transform: rotate(-5deg); }
+
+        .coracao { position: absolute; color: #ff4d6d; pointer-events: none; animation: flutuar 5s linear forwards; }
+        @keyframes flutuar { 
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .mural-fotos { height: auto; display: flex; flex-wrap: wrap; justify-content: center; }
+            .foto-polaroid { position: relative !important; top: auto !important; left: auto !important; margin: 15px; transform: rotate(0deg) !important; }
+            .texto-topo h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fundo-galaxia"><div class="estrelas"></div></div>
+
+    <audio id="musica" loop>
+        <source src="musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="pagina-inicial">
+        <button class="botao-play" onclick="abrir()">Veja sua surpresa ❤️</button>
+    </div>
+
+    <div id="pagina-surpresa">
+        <div class="texto-topo">
+            <h1>Ingredy "toya" Victoria</h1>
+            <div class="caixa-texto">
+                <p>Ingredy, você é uma pessoa maravilhosa, com um coração gigante, que às vezes acaba deixando as pessoas te machucarem, mas é exatamente esse coração que faz você ser quem você é: alguém rara, verdadeira e cheia de luz.</p>
+                <p>Eu admiro muito a sua forma de se importar, de cuidar e de ser tão intensa com quem ama. Eu queria que você nunca esquecesse o quanto você é especial e o quanto merece coisas boas na vida, só que também quero que você lembre de respirar e dar um passo pra trás às vezes.</p>
+                <p>Como eu sempre te falo: “dois passos pra frente e um pra trás ainda continuam sendo um passo pra frente”. Não existe motivo pra se envergonhar ou achar que está atrasada na vida. Afinal, "como alguém pode estar atrasado na própria vida?". Cada pessoa tem o seu tempo.</p>
+                <p>Às vezes você é tão compreensiva que acaba ignorando quando estão te desrespeitando. Você merece respeito, cuidado e alguém que valorize o tamanho do seu coração do mesmo jeito que eu valorizo. Eu sempre vou estar aqui, torcendo por você.</p>
+            </div>
+        </div>
+
+        <div class="mural-fotos">
+            <div class="foto-polaroid f1"><img src="foto1.png"><div class="legenda">Há uma paz inteira escondida no seu sorriso</div></div>
+            <div class="foto-polaroid f2"><img src="foto2.png"><div class="legenda">Seu sorriso discreto é o mais encantador de todos</div></div>
+            <div class="foto-polaroid f3"><img src="foto3.png"><div class="legenda">Quem precisa de sol quando seus olhos iluminam tudo?</div></div>
+            <div class="foto-polaroid f4"><img src="foto4.png"><div class="legenda">Seu olhar acalma qualquer tempestade</div></div>
+            <div class="foto-polaroid f5"><img src="foto5.png"><div class="legenda">Meu time perdeu o jogo… e eu ganhei o melhor momento da minha vida.</div></div>
+            <div class="foto-polaroid f6"><img src="foto6.png"><div class="legenda">O jeito que você combina as coisas mostra criatividade e confiança</div></div>
+            <div class="foto-polaroid f7"><img src="foto7.png"><div class="legenda">O seu sorriso é meu lugar favorito</div></div>
+            <div class="foto-polaroid f8"><img src="foto8.png"><div class="legenda">Eu não poderia esquecer seu jeito bobona</div></div>
+            <div class="foto-polaroid f9"><img src="foto9.png"><div class="legenda">Seus olhos brilham mais que mil estrelas</div></div>
+        </div>
+    </div>
+
+    <script>
+        function abrir() {
+            document.getElementById('musica').play().catch(e => console.log("Áudio bloqueado"));
+            document.getElementById('pagina-inicial').style.display = 'none';
+            document.getElementById('pagina-surpresa').style.display = 'flex';
+            setInterval(criarCoracao, 400);
+        }
+
+        function criarCoracao() {
+            const c = document.createElement('div');
+            c.className = 'coracao';
+            c.innerHTML = '❤️';
+            c.style.left = Math.random() * 100 + 'vw';
+            c.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }
+    </script>
+</body>
+</html>
